@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Machine Learning Hub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 95%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .secondary {
+            background: #48bb78;
+        }
+
+        .secondary:hover {
+            background: #38a169;
+        }
+
+        #auth {
+            display: none;
+            margin-top: 20px;
+        }
+
+        #message {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #e53e3e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Machine Learning Hub</h1>
+        <p>Explore simple machine learning tools and ideas.</p>
+
+        <button onclick="showLogin()">Get Started</button>
+
+        <div id="auth">
+            <h3>Login / Sign Up</h3>
+
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="password" placeholder="Password">
+
+            <button onclick="signUp()" class="secondary">Sign Up</button>
+            <button onclick="login()">Login</button>
+
+            <p id="message"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@1"></script>
+
+    <script>
+        const client = supabase.createClient(
+            "https://ebedlkhlhpuwvqmatdus.supabase.co",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImViZWRsa2hsaHB1d3ZxbWF0ZHVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwNDU4MDAsImV4cCI6MjA5MDYyMTgwMH0.ms39-mV2vVDBm9AFuoNvmz1AnqgnSZSPrjiIJhonsiw"
+        );
+
+        function showLogin() {
+            document.getElementById("auth").style.display = "block";
+        }
+
+        async function signUp() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const { error } = await client.auth.signUp({
+                email: email,
+                password: password
+            });
+
+            document.getElementById("message").innerText =
+                error ? error.message : "Sign up successful!";
+        }
+
+        async function login() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const { error } = await client.auth.signIn({
+                email: email,
+                password: password
+            });
+
+            document.getElementById("message").innerText =
+                error ? error.message : "Login successful!";
+        }
+    </script>
+
+</body>
+
+</html>
